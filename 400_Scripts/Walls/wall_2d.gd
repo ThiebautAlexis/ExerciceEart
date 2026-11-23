@@ -1,0 +1,2 @@
+class_name Wall2D
+extends StaticBody2D

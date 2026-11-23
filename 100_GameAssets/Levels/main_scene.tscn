@@ -1,0 +1,443 @@
+[gd_scene format=3 uid="uid://h1soj56tlitr"]
+
+[ext_resource type="PackedScene" uid="uid://dwp8p3wjnciyu" path="res://100_GameAssets/Scenes/player_controller.tscn" id="1_2mda8"]
+[ext_resource type="PackedScene" uid="uid://cry8x2344icsi" path="res://100_GameAssets/Scenes/wall2d.tscn" id="2_x3we3"]
+[ext_resource type="Script" uid="uid://1vdge0jqf2dy" path="res://400_Scripts/Walls/wall_2d.gd" id="3_ctttt"]
+[ext_resource type="PackedScene" uid="uid://de1wosxoub16e" path="res://100_GameAssets/Scenes/ball_detection_area.tscn" id="3_u8f1h"]
+[ext_resource type="PackedScene" uid="uid://s1m0ymvjvo5u" path="res://100_GameAssets/Scenes/ball.tscn" id="5_kbl3w"]
+[ext_resource type="PackedScene" uid="uid://ubnjsxmxa8gc" path="res://100_GameAssets/Scenes/brick_body.tscn" id="6_yv6de"]
+[ext_resource type="Theme" uid="uid://cw8k4qusabrul" path="res://100_GameAssets/main_theme.tres" id="7_xcp0u"]
+[ext_resource type="Script" uid="uid://ckc46trnr07se" path="res://400_Scripts/UI/score_control.gd" id="8_gdpsw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kbl3w"]
+size = Vector2(1200, 20)
+
+[node name="Main" type="Node2D" unique_id=537932745]
+
+[node name="PlayerController" parent="." unique_id=1073702630 node_paths=PackedStringArray("ball") instance=ExtResource("1_2mda8")]
+position = Vector2(548, 602)
+motion_mode = 1
+platform_on_leave = 2
+platform_floor_layers = 4294967040
+ball = NodePath("Ball")
+
+[node name="Ball" parent="PlayerController" unique_id=519042699 instance=ExtResource("5_kbl3w")]
+position = Vector2(-1, -48)
+motion_mode = 1
+platform_on_leave = 2
+platform_floor_layers = 4294901760
+
+[node name="Walls" type="Node2D" parent="." unique_id=432734688]
+position = Vector2(576, 648)
+
+[node name="Wall2 Left" parent="Walls" unique_id=1681348881 instance=ExtResource("2_x3we3")]
+position = Vector2(-576, -277)
+
+[node name="Wall2d Right" parent="Walls" unique_id=1587578974 instance=ExtResource("2_x3we3")]
+position = Vector2(576, -277)
+
+[node name="Wall2d Top" type="StaticBody2D" parent="Walls" unique_id=264892977]
+position = Vector2(0, -660)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("3_ctttt")
+metadata/_custom_type_script = "uid://1vdge0jqf2dy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2d Top" unique_id=186348792]
+shape = SubResource("RectangleShape2D_kbl3w")
+
+[node name="BallDetectionArea" parent="." unique_id=816573615 instance=ExtResource("3_u8f1h")]
+position = Vector2(576, 708)
+collision_layer = 0
+
+[node name="Marker2D Top" type="Marker2D" parent="." unique_id=1750545834]
+position = Vector2(576, 111)
+
+[node name="brick_body" parent="Marker2D Top" unique_id=159420139 instance=ExtResource("6_yv6de")]
+position = Vector2(-520, -3)
+durability = 3
+
+[node name="brick_body2" parent="Marker2D Top" unique_id=752302067 instance=ExtResource("6_yv6de")]
+position = Vector2(-460, -3)
+durability = 3
+
+[node name="brick_body3" parent="Marker2D Top" unique_id=1388576177 instance=ExtResource("6_yv6de")]
+position = Vector2(-400, -3)
+durability = 3
+
+[node name="brick_body4" parent="Marker2D Top" unique_id=316568402 instance=ExtResource("6_yv6de")]
+position = Vector2(-340, -3)
+durability = 3
+
+[node name="brick_body5" parent="Marker2D Top" unique_id=850259942 instance=ExtResource("6_yv6de")]
+position = Vector2(-280, -3)
+durability = 3
+
+[node name="brick_body6" parent="Marker2D Top" unique_id=2120104476 instance=ExtResource("6_yv6de")]
+position = Vector2(-220, -3)
+durability = 3
+
+[node name="brick_body7" parent="Marker2D Top" unique_id=1643713566 instance=ExtResource("6_yv6de")]
+position = Vector2(-160, -3)
+durability = 3
+
+[node name="brick_body8" parent="Marker2D Top" unique_id=1659883971 instance=ExtResource("6_yv6de")]
+position = Vector2(-100, -3)
+durability = 3
+
+[node name="brick_body9" parent="Marker2D Top" unique_id=1878038195 instance=ExtResource("6_yv6de")]
+position = Vector2(-40, -3)
+durability = 3
+
+[node name="brick_body10" parent="Marker2D Top" unique_id=1273606556 instance=ExtResource("6_yv6de")]
+position = Vector2(20, -3)
+durability = 3
+
+[node name="brick_body11" parent="Marker2D Top" unique_id=1704566824 instance=ExtResource("6_yv6de")]
+position = Vector2(80, -3)
+durability = 3
+
+[node name="brick_body12" parent="Marker2D Top" unique_id=925049213 instance=ExtResource("6_yv6de")]
+position = Vector2(140, -3)
+durability = 3
+
+[node name="brick_body13" parent="Marker2D Top" unique_id=119835364 instance=ExtResource("6_yv6de")]
+position = Vector2(200, -3)
+durability = 3
+
+[node name="brick_body14" parent="Marker2D Top" unique_id=443106850 instance=ExtResource("6_yv6de")]
+position = Vector2(260, -3)
+durability = 3
+
+[node name="brick_body15" parent="Marker2D Top" unique_id=1593994516 instance=ExtResource("6_yv6de")]
+position = Vector2(320, -3)
+durability = 3
+
+[node name="brick_body16" parent="Marker2D Top" unique_id=853049303 instance=ExtResource("6_yv6de")]
+position = Vector2(380, -3)
+durability = 3
+
+[node name="brick_body17" parent="Marker2D Top" unique_id=771483679 instance=ExtResource("6_yv6de")]
+position = Vector2(440, -3)
+durability = 3
+
+[node name="brick_body18" parent="Marker2D Top" unique_id=1843243456 instance=ExtResource("6_yv6de")]
+position = Vector2(500, -3)
+durability = 3
+
+[node name="Marker2D Top2" type="Marker2D" parent="." unique_id=810663965]
+position = Vector2(576, 151)
+
+[node name="brick_body" parent="Marker2D Top2" unique_id=712331055 instance=ExtResource("6_yv6de")]
+position = Vector2(-520, -3)
+durability = 3
+
+[node name="brick_body2" parent="Marker2D Top2" unique_id=301458608 instance=ExtResource("6_yv6de")]
+position = Vector2(-460, -3)
+durability = 3
+
+[node name="brick_body3" parent="Marker2D Top2" unique_id=74682115 instance=ExtResource("6_yv6de")]
+position = Vector2(-400, -3)
+durability = 3
+
+[node name="brick_body4" parent="Marker2D Top2" unique_id=50593485 instance=ExtResource("6_yv6de")]
+position = Vector2(-340, -3)
+durability = 3
+
+[node name="brick_body5" parent="Marker2D Top2" unique_id=1498965320 instance=ExtResource("6_yv6de")]
+position = Vector2(-280, -3)
+durability = 3
+
+[node name="brick_body6" parent="Marker2D Top2" unique_id=1163009850 instance=ExtResource("6_yv6de")]
+position = Vector2(-220, -3)
+durability = 3
+
+[node name="brick_body7" parent="Marker2D Top2" unique_id=22874784 instance=ExtResource("6_yv6de")]
+position = Vector2(-160, -3)
+durability = 3
+
+[node name="brick_body8" parent="Marker2D Top2" unique_id=114623350 instance=ExtResource("6_yv6de")]
+position = Vector2(-100, -3)
+durability = 3
+
+[node name="brick_body9" parent="Marker2D Top2" unique_id=1003725909 instance=ExtResource("6_yv6de")]
+position = Vector2(-40, -3)
+durability = 3
+
+[node name="brick_body10" parent="Marker2D Top2" unique_id=1263647139 instance=ExtResource("6_yv6de")]
+position = Vector2(20, -3)
+durability = 3
+
+[node name="brick_body11" parent="Marker2D Top2" unique_id=1123287332 instance=ExtResource("6_yv6de")]
+position = Vector2(80, -3)
+durability = 3
+
+[node name="brick_body12" parent="Marker2D Top2" unique_id=40962764 instance=ExtResource("6_yv6de")]
+position = Vector2(140, -3)
+durability = 3
+
+[node name="brick_body13" parent="Marker2D Top2" unique_id=871718473 instance=ExtResource("6_yv6de")]
+position = Vector2(200, -3)
+durability = 3
+
+[node name="brick_body14" parent="Marker2D Top2" unique_id=737706801 instance=ExtResource("6_yv6de")]
+position = Vector2(260, -3)
+durability = 3
+
+[node name="brick_body15" parent="Marker2D Top2" unique_id=1984944156 instance=ExtResource("6_yv6de")]
+position = Vector2(320, -3)
+durability = 3
+
+[node name="brick_body16" parent="Marker2D Top2" unique_id=1350945731 instance=ExtResource("6_yv6de")]
+position = Vector2(380, -3)
+durability = 3
+
+[node name="brick_body17" parent="Marker2D Top2" unique_id=1583027651 instance=ExtResource("6_yv6de")]
+position = Vector2(440, -3)
+durability = 3
+
+[node name="brick_body18" parent="Marker2D Top2" unique_id=334984015 instance=ExtResource("6_yv6de")]
+position = Vector2(500, -3)
+durability = 3
+
+[node name="Marker2D Top3" type="Marker2D" parent="." unique_id=1395481810]
+position = Vector2(576, 191)
+
+[node name="brick_body" parent="Marker2D Top3" unique_id=2115947780 instance=ExtResource("6_yv6de")]
+position = Vector2(-520, -3)
+durability = 2
+
+[node name="brick_body2" parent="Marker2D Top3" unique_id=1466288610 instance=ExtResource("6_yv6de")]
+position = Vector2(-460, -3)
+durability = 2
+
+[node name="brick_body3" parent="Marker2D Top3" unique_id=2002981556 instance=ExtResource("6_yv6de")]
+position = Vector2(-400, -3)
+durability = 2
+
+[node name="brick_body4" parent="Marker2D Top3" unique_id=2066303106 instance=ExtResource("6_yv6de")]
+position = Vector2(-340, -3)
+durability = 2
+
+[node name="brick_body5" parent="Marker2D Top3" unique_id=179924653 instance=ExtResource("6_yv6de")]
+position = Vector2(-280, -3)
+durability = 2
+
+[node name="brick_body6" parent="Marker2D Top3" unique_id=1885470959 instance=ExtResource("6_yv6de")]
+position = Vector2(-220, -3)
+durability = 2
+
+[node name="brick_body7" parent="Marker2D Top3" unique_id=1926184577 instance=ExtResource("6_yv6de")]
+position = Vector2(-160, -3)
+durability = 2
+
+[node name="brick_body8" parent="Marker2D Top3" unique_id=2118525847 instance=ExtResource("6_yv6de")]
+position = Vector2(-100, -3)
+durability = 2
+
+[node name="brick_body9" parent="Marker2D Top3" unique_id=812119989 instance=ExtResource("6_yv6de")]
+position = Vector2(-40, -3)
+durability = 2
+
+[node name="brick_body10" parent="Marker2D Top3" unique_id=1421104189 instance=ExtResource("6_yv6de")]
+position = Vector2(20, -3)
+durability = 2
+
+[node name="brick_body11" parent="Marker2D Top3" unique_id=398158052 instance=ExtResource("6_yv6de")]
+position = Vector2(80, -3)
+durability = 2
+
+[node name="brick_body12" parent="Marker2D Top3" unique_id=769177055 instance=ExtResource("6_yv6de")]
+position = Vector2(140, -3)
+durability = 2
+
+[node name="brick_body13" parent="Marker2D Top3" unique_id=66728458 instance=ExtResource("6_yv6de")]
+position = Vector2(200, -3)
+durability = 2
+
+[node name="brick_body14" parent="Marker2D Top3" unique_id=991382539 instance=ExtResource("6_yv6de")]
+position = Vector2(260, -3)
+durability = 2
+
+[node name="brick_body15" parent="Marker2D Top3" unique_id=519742598 instance=ExtResource("6_yv6de")]
+position = Vector2(320, -3)
+durability = 2
+
+[node name="brick_body16" parent="Marker2D Top3" unique_id=700748749 instance=ExtResource("6_yv6de")]
+position = Vector2(380, -3)
+durability = 2
+
+[node name="brick_body17" parent="Marker2D Top3" unique_id=1771362477 instance=ExtResource("6_yv6de")]
+position = Vector2(440, -3)
+durability = 2
+
+[node name="brick_body18" parent="Marker2D Top3" unique_id=535976603 instance=ExtResource("6_yv6de")]
+position = Vector2(500, -3)
+durability = 2
+
+[node name="Marker2D Top4" type="Marker2D" parent="." unique_id=258177907]
+position = Vector2(576, 231)
+
+[node name="brick_body" parent="Marker2D Top4" unique_id=1948456089 instance=ExtResource("6_yv6de")]
+position = Vector2(-520, -3)
+durability = 2
+
+[node name="brick_body2" parent="Marker2D Top4" unique_id=844211354 instance=ExtResource("6_yv6de")]
+position = Vector2(-460, -3)
+durability = 2
+
+[node name="brick_body3" parent="Marker2D Top4" unique_id=2058998871 instance=ExtResource("6_yv6de")]
+position = Vector2(-400, -3)
+durability = 2
+
+[node name="brick_body4" parent="Marker2D Top4" unique_id=970936628 instance=ExtResource("6_yv6de")]
+position = Vector2(-340, -3)
+durability = 2
+
+[node name="brick_body5" parent="Marker2D Top4" unique_id=1058455628 instance=ExtResource("6_yv6de")]
+position = Vector2(-280, -3)
+durability = 2
+
+[node name="brick_body6" parent="Marker2D Top4" unique_id=893168668 instance=ExtResource("6_yv6de")]
+position = Vector2(-220, -3)
+durability = 2
+
+[node name="brick_body7" parent="Marker2D Top4" unique_id=695384308 instance=ExtResource("6_yv6de")]
+position = Vector2(-160, -3)
+durability = 2
+
+[node name="brick_body8" parent="Marker2D Top4" unique_id=811878029 instance=ExtResource("6_yv6de")]
+position = Vector2(-100, -3)
+durability = 2
+
+[node name="brick_body9" parent="Marker2D Top4" unique_id=1247769484 instance=ExtResource("6_yv6de")]
+position = Vector2(-40, -3)
+durability = 2
+
+[node name="brick_body10" parent="Marker2D Top4" unique_id=1166165196 instance=ExtResource("6_yv6de")]
+position = Vector2(20, -3)
+durability = 2
+
+[node name="brick_body11" parent="Marker2D Top4" unique_id=1989471404 instance=ExtResource("6_yv6de")]
+position = Vector2(80, -3)
+durability = 2
+
+[node name="brick_body12" parent="Marker2D Top4" unique_id=1706705756 instance=ExtResource("6_yv6de")]
+position = Vector2(140, -3)
+durability = 2
+
+[node name="brick_body13" parent="Marker2D Top4" unique_id=1852544767 instance=ExtResource("6_yv6de")]
+position = Vector2(200, -3)
+durability = 2
+
+[node name="brick_body14" parent="Marker2D Top4" unique_id=1688987789 instance=ExtResource("6_yv6de")]
+position = Vector2(260, -3)
+durability = 2
+
+[node name="brick_body15" parent="Marker2D Top4" unique_id=16654554 instance=ExtResource("6_yv6de")]
+position = Vector2(320, -3)
+durability = 2
+
+[node name="brick_body16" parent="Marker2D Top4" unique_id=387406310 instance=ExtResource("6_yv6de")]
+position = Vector2(380, -3)
+durability = 2
+
+[node name="brick_body17" parent="Marker2D Top4" unique_id=1530412028 instance=ExtResource("6_yv6de")]
+position = Vector2(440, -3)
+durability = 2
+
+[node name="brick_body18" parent="Marker2D Top4" unique_id=130571733 instance=ExtResource("6_yv6de")]
+position = Vector2(500, -3)
+durability = 2
+
+[node name="Marker2D Top5" type="Marker2D" parent="." unique_id=1828971127]
+position = Vector2(576, 271)
+
+[node name="brick_body" parent="Marker2D Top5" unique_id=1205204975 instance=ExtResource("6_yv6de")]
+position = Vector2(-520, -3)
+
+[node name="brick_body2" parent="Marker2D Top5" unique_id=312492428 instance=ExtResource("6_yv6de")]
+position = Vector2(-460, -3)
+
+[node name="brick_body3" parent="Marker2D Top5" unique_id=1958123901 instance=ExtResource("6_yv6de")]
+position = Vector2(-400, -3)
+
+[node name="brick_body4" parent="Marker2D Top5" unique_id=351535755 instance=ExtResource("6_yv6de")]
+position = Vector2(-340, -3)
+
+[node name="brick_body5" parent="Marker2D Top5" unique_id=629441264 instance=ExtResource("6_yv6de")]
+position = Vector2(-280, -3)
+
+[node name="brick_body6" parent="Marker2D Top5" unique_id=1466722391 instance=ExtResource("6_yv6de")]
+position = Vector2(-220, -3)
+
+[node name="brick_body7" parent="Marker2D Top5" unique_id=28489872 instance=ExtResource("6_yv6de")]
+position = Vector2(-160, -3)
+
+[node name="brick_body8" parent="Marker2D Top5" unique_id=873082843 instance=ExtResource("6_yv6de")]
+position = Vector2(-100, -3)
+
+[node name="brick_body9" parent="Marker2D Top5" unique_id=130444951 instance=ExtResource("6_yv6de")]
+position = Vector2(-40, -3)
+
+[node name="brick_body10" parent="Marker2D Top5" unique_id=1845578502 instance=ExtResource("6_yv6de")]
+position = Vector2(20, -3)
+
+[node name="brick_body11" parent="Marker2D Top5" unique_id=1790946123 instance=ExtResource("6_yv6de")]
+position = Vector2(80, -3)
+
+[node name="brick_body12" parent="Marker2D Top5" unique_id=958041508 instance=ExtResource("6_yv6de")]
+position = Vector2(140, -3)
+
+[node name="brick_body13" parent="Marker2D Top5" unique_id=590489359 instance=ExtResource("6_yv6de")]
+position = Vector2(200, -3)
+
+[node name="brick_body14" parent="Marker2D Top5" unique_id=1121937830 instance=ExtResource("6_yv6de")]
+position = Vector2(260, -3)
+
+[node name="brick_body15" parent="Marker2D Top5" unique_id=307049424 instance=ExtResource("6_yv6de")]
+position = Vector2(320, -3)
+
+[node name="brick_body16" parent="Marker2D Top5" unique_id=2021347063 instance=ExtResource("6_yv6de")]
+position = Vector2(380, -3)
+
+[node name="brick_body17" parent="Marker2D Top5" unique_id=601226831 instance=ExtResource("6_yv6de")]
+position = Vector2(440, -3)
+
+[node name="brick_body18" parent="Marker2D Top5" unique_id=473821308 instance=ExtResource("6_yv6de")]
+position = Vector2(500, -3)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=560412146]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=1364448917]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("7_xcp0u")
+
+[node name="Label" type="Label" parent="UI/HBoxContainer" unique_id=2019037140]
+layout_mode = 2
+text = "Score : "
+vertical_alignment = 1
+
+[node name="Label Score" type="Label" parent="UI/HBoxContainer" unique_id=1174673882]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Label Added Score" type="Label" parent="UI/HBoxContainer" unique_id=501470541]
+layout_mode = 2
+offset_transform_enabled = true
+vertical_alignment = 1
+
+[node name="ScoreControl" type="Control" parent="UI" unique_id=1041044109 node_paths=PackedStringArray("score_label", "score_added_label")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_gdpsw")
+score_label = NodePath("../HBoxContainer/Label Score")
+score_added_label = NodePath("../HBoxContainer/Label Added Score")
+metadata/_custom_type_script = "uid://ckc46trnr07se"
+
+[connection signal="on_ball_entered" from="BallDetectionArea" to="PlayerController" method="_on_reset_ball"]

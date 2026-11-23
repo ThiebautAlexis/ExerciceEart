@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ubnjsxmxa8gc"]
+
+[ext_resource type="Script" uid="uid://bi8x3wyad8qqe" path="res://400_Scripts/Bricks/brick_body_2d.gd" id="1_63inv"]
+[ext_resource type="Texture2D" uid="uid://b0802qddu7twk" path="res://200_2DAssets/Pixel.png" id="2_gtvjm"]
+[ext_resource type="Resource" uid="uid://b4oks0or1kdgr" path="res://100_GameAssets/Scenes/brick_colors.tres" id="2_yxi1p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2u4nk"]
+size = Vector2(50, 20)
+
+[node name="brick_body" type="StaticBody2D" unique_id=159420139]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_63inv")
+colors = ExtResource("2_yxi1p")
+metadata/_custom_type_script = "uid://bi8x3wyad8qqe"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=209459668]
+shape = SubResource("RectangleShape2D_2u4nk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=782885698]
+scale = Vector2(3, 1.2)
+texture = ExtResource("2_gtvjm")

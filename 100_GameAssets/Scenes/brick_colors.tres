@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BrickColors" format=3 uid="uid://b4oks0or1kdgr"]
+
+[ext_resource type="Script" uid="uid://cb5q1rtrq8jil" path="res://400_Scripts/Bricks/brick_color.gd" id="1_mav3k"]
+
+[resource]
+script = ExtResource("1_mav3k")
+color_array = Array[Color]([Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(0, 1, 0, 1), Color(0, 0, 1, 1)])
+metadata/_custom_type_script = "uid://cb5q1rtrq8jil"

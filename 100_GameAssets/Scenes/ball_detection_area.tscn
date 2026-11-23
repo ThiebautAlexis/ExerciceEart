@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://de1wosxoub16e"]
+
+[ext_resource type="Script" uid="uid://cgvr8nvwr6a3p" path="res://400_Scripts/Walls/detection_area_ball.gd" id="1_ev4qu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ev4qu"]
+size = Vector2(1600, 120)
+
+[node name="FoodDetectionArea" type="Area2D" unique_id=816573615]
+collision_layer = 8
+monitorable = false
+script = ExtResource("1_ev4qu")
+metadata/_custom_type_script = "uid://cgvr8nvwr6a3p"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775067779]
+shape = SubResource("RectangleShape2D_ev4qu")

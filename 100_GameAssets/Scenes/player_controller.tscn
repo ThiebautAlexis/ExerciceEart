@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dwp8p3wjnciyu"]
+
+[ext_resource type="Script" uid="uid://b3hy3r8if16xo" path="res://400_Scripts/Player/player_body_2d.gd" id="1_03oog"]
+[ext_resource type="Texture2D" uid="uid://b0802qddu7twk" path="res://200_2DAssets/Pixel.png" id="2_3o0hg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2u4nk"]
+size = Vector2(128, 20)
+
+[node name="PlayerController" type="CharacterBody2D" unique_id=1073702630]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_03oog")
+speed = 600.0
+is_magnetizing = true
+metadata/_custom_type_script = "uid://b3hy3r8if16xo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1685827615]
+shape = SubResource("RectangleShape2D_2u4nk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=331313285]
+scale = Vector2(8, 1)
+texture = ExtResource("2_3o0hg")
